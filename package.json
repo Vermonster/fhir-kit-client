@@ -45,19 +45,22 @@
     "url": "git+https://github.com/Vermonster/fhir-kit-client.git"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.4.13",
+    "@biomejs/biome": "^2.6.12",
     "@types/debug": "^4.1.13",
     "@types/json-stringify-safe": "^5.0.3",
-    "@types/node": "^25.6.0",
-    "@vitest/coverage-v8": "^4.1.5",
-    "msw": "^2.14.6",
-    "typedoc": "^0.28.19",
+    "@types/node": "^25.9.13",
+    "@vitest/coverage-v8": "^4.1.12",
+    "msw": "^2.15.0",
+    "typedoc": "^0.28.20",
     "typescript": "^6.0.3",
-    "vitest": "^4.1.5"
+    "vitest": "^4.1.12"
   },
   "dependencies": {
     "agentkeepalive": "^4.6.0",
     "debug": "^4.4.3",
     "json-stringify-safe": "^5.0.1"
+  },
+  "overrides": {
+    "minimatch": "^11.0.28"
   }
 }

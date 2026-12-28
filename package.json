@@ -27,8 +27,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "format": "biome format --write src/ test/**/*.ts vitest.config.ts",
-    "format:check": "biome format src/ test/**/*.ts vitest.config.ts",
+    "format": "biome format --write",
+    "format:check": "biome format",
     "lint": "biome lint src/",
     "check": "biome check",
     "docs": "typedoc"

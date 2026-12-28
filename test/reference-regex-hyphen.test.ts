@@ -26,6 +26,20 @@ describe('splitReference and resolve with hyphens and underscores in base URLs',
     });
   });
 
+  it('rejects an unknown resource type on a hyphenated host', () => {
+    const ref = 'https://fhir-open.example.org/r4/tenant-1/Patent/1234'; // intentional misspelling
+    expect(() => splitReference(ref)).toThrow(`${ref} is not a recognized FHIR reference`);
+  });
+
+  it('still accepts IPv4 hosts with ports in absolute references', () => {
+    const result = splitReference('http://10.0.0.1:8080/fhir/Patient/1234');
+    expect(result).toEqual({
+      baseUrl: 'http://10.0.0.1:8080/fhir',
+      resourceType: 'Patient',
+      id: '1234',
+    });
+  });
+
   it('resolves an absolute reference on a foreign server with hyphens in the host and path', async () => {
     const client = new Client({ baseUrl: 'https://example.com' });
     const foreignBase = 'https://fhir-open.example.org/r4/tenant-1_prod';

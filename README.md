@@ -2,14 +2,14 @@
 
 [![npm version](https://badge.fury.io/js/fhir-kit-client.svg)](https://badge.fury.io/js/fhir-kit-client)
 [![Build Status](https://github.com/Vermonster/fhir-kit-client/actions/workflows/node.js.yml/badge.svg)](https://github.com/Vermonster/fhir-kit-client/actions/workflows/node.js.yml)
-[![GitHub license](https://img.shields.io/github/license/Vermonster/fhir-kit-client.svg)](https://github.com/Vermonster/fhir-kit-client/blob/master/LICENSE)
+[![GitHub license](https://img.shields.io/github/license/Vermonster/fhir-kit-client.svg)](https://github.com/Vermonster/fhir-kit-client/blob/main/LICENSE)
 
 **[API Documentation →](https://vermonster.github.io/fhir-kit-client/)**
 
 Node.js FHIR R4 client library — TypeScript-first, ESM-only, zero polyfills.
 
-> **v2 requires Node 18+.** It uses native `fetch`, `AbortController`, and `URLSearchParams`.
-> CommonJS (`require`) is only supported on Node 24.0+, 22.12+ and 20.19+. See the [migration guide](#migrating-from-v1) if upgrading.
+> **v2 requires Node 20+.** It uses native `fetch`, `AbortController`, and `URLSearchParams`.
+> CommonJS (`require`) is supported on Node 20.19+, 22.12+ and 24+ (via `require(esm)`). See the [migration guide](#migrating-from-v1) if upgrading.
 
 ## Features
 
@@ -25,7 +25,7 @@ Node.js FHIR R4 client library — TypeScript-first, ESM-only, zero polyfills.
 - Custom request signer hook (AWS SigV4, HMAC, etc.)
 - Bearer token support
 - Debug logging via the [`debug`](https://www.npmjs.com/package/debug) package
-- Minimal dependencies (only `agentkeepalive` and `debug`)
+- Minimal dependencies (only `agentkeepalive`, `debug` and `json-stringify-safe`)
 
 ## Installation
 
@@ -517,15 +517,15 @@ DEBUG=fhir-kit-client:info node app.js
 
 ## Migrating from v1
 
-| v1                                               | v2                                                                                               |
-|--------------------------------------------------|--------------------------------------------------------------------------------------------------|
-| `const Client = require('fhir-kit-client')`      | `import { Client } from 'fhir-kit-client'` OR <br/>`const { Client } = require('fhir-kit-client')` |
-| Node 12+                                         | Node 18+ required for "import" syntax and Node 24.0+, 22.12+ or v20.19+ for "require" syntax     |
-| `cross-fetch`, `node-abort-controller` polyfills | Native `fetch`, `AbortController`                                                                |
-| `client.read({…, headers: {…}})`                 | `client.read({…, options: { headers: {…} }})`                                                    |
-| `client.nextPage(bundle)`                        | `client.nextPage({ bundle })`                                                                    |
-| `query-string` (alpha sort)                      | `URLSearchParams` (insertion order)                                                              |
-| `fhir-kit-client` default export                 | Named export `Client`                                                                            |
+| v1                                                | v2                                                                                          |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `const Client = require('fhir-kit-client')`       | `import { Client } from 'fhir-kit-client'` or `const { Client } = require('fhir-kit-client')` |
+| Node 12+                                          | Node 20+ for `import`; `require` additionally needs Node 20.19+, 22.12+ or 24+             |
+| `cross-fetch`, `node-abort-controller` polyfills | Native `fetch`, `AbortController`                                                           |
+| `client.read({…, headers: {…}})`                  | `client.read({…, options: { headers: {…} }})`                                               |
+| `client.nextPage(bundle)`                         | `client.nextPage({ bundle })`                                                               |
+| `query-string` (alpha sort)                       | `URLSearchParams` (insertion order)                                                         |
+| `fhir-kit-client` default export                  | Named export `Client`                                                                       |
 
 ## Examples
 

@@ -5,14 +5,14 @@ FHIRKit Client is an open source Node.js FHIR client library that welcomes commu
 ## Code of Conduct
 
 All are welcome to contribute. By participating in this project, you agree to
-follow the Contributor Convent [code of
-conduct](https://github.com/Vermonster/fhir-kit-client/blob/master/CODE_OF_CONDUCT.md).
+follow the Contributor Covenant [code of
+conduct](https://github.com/Vermonster/fhir-kit-client/blob/main/CODE_OF_CONDUCT.md).
 
 ## Submit a Bug Report
 
-Before submitting a report, first try [debugging](#debugging), reading through the [documentation](https://vermonster.github.io/fhir-kit-client/fhir-client/0.1.0/), and reviewing [existing issues](https://github.com/Vermonster/fhir-kit-client/issues) to make sure the bug isn't fixable or already reported.
+Before submitting a report, first try [debugging](#debugging), reading through the [documentation](https://vermonster.github.io/fhir-kit-client/), and reviewing [existing issues](https://github.com/Vermonster/fhir-kit-client/issues) to make sure the bug isn't fixable or already reported.
 
-Bugs are tracked as [GitHub issues](https://guides.github.com/features/issues/). Provide the following information by filling in the [issue template](https://github.com/Vermonster/fhir-kit-client/blob/master/issue_template.md):
+Bugs are tracked as [GitHub issues](https://guides.github.com/features/issues/). Provide the following information by filling in the [issue template](https://github.com/Vermonster/fhir-kit-client/blob/main/issue_template.md):
 
   - Use a clear and descriptive title for the issue to identify the problem.
   - Describe the exact steps which reproduce the problem with as many details as possible.
@@ -37,27 +37,26 @@ Enhancement suggestions are also tracked as [GitHub issues](https://guides.githu
 
 # Debugging
 
-There are at least two ways to use an interactive debugger in tests (and several [additional debugging methods](https://nodejs.org/en/docs/guides/debugging-getting-started/) for node applications in general).
+There are at least two ways to use the Chrome DevTools inspector in tests (and several [additional debugging methods](https://nodejs.org/en/docs/guides/debugging-getting-started/) for node applications in general). Both options are passed through to Vitest by `npm test`.
 
-## Chrome Inspector
+## Break Before the Tests Start
 
 This approach has more manual steps for each test run, but gives a superior interactive interface.
 Invoke the tests with:
 
 ```
-yarn test -- --inspect-brk
+npm test -- --inspect-brk
 ```
 
 Then in Chrome, visit `chrome://inspect`. Under "Remote Target" section you'll see the option to inspect the running debugger. Execution will be paused at the beginning, so use the "Resume Execution" button, and the tests will run until they encounter a `debugger` statement.
 After you continue and the tests complete, the test command will wait until you close the inspector to finish the test run.
 
-## Node Debugger
+## Attach While the Tests Run
 
 This approach is quicker and dirtier. Invoke the tests with:
 
 ```
-yarn test -- debug
+npm test -- --inspect
 ```
 
-Execution will be paused at the beginning, so at the `debug>` prompt enter `c` to continue execution. When a `debugger` statement is reached you will have the `debug>` prompt, but the execution context is not the context of the `debugger` statement.
-Therefore enter `repl` command to enter that context. When you're ready to proceed, use `Ctrl-C` to exit the debug repl, and you will be back at the `debug>` prompt, where you can enter `c` to continue.
+The tests start immediately without waiting for the debugger. Set a breakpoint (or a `debugger` statement) where you need it, then attach from `chrome://inspect` under "Remote Target"; execution pauses at the next breakpoint it reaches.

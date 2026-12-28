@@ -9,12 +9,13 @@
     "HL7"
   ],
   "type": "module",
-  "main": "dist/client.js",
+  "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
-      "types": "./dist/index.d.ts"
+      "module-sync": "./dist/index.js"
     }
   },
   "engines": {

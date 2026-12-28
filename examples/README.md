@@ -2,7 +2,7 @@
 
 This directory contains example apps demonstrating SMART App Launch and CDS Hooks workflows with `fhir-kit-client` v2.
 
-All examples require **Node 18+** and use ESM (`import`/`export`).
+All examples require **Node 20+** (the minimum supported by `fhir-kit-client` v2) and use ESM (`import`/`export`).
 
 ## Setup
 

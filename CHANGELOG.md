@@ -1,5 +1,34 @@
 # Changelog
 
+### Unreleased
+
+**Bug Fixes**
+
+- Absolute references whose host name or path segments contain `-`, `_` or `~`
+  (for example `https://fhir-open.cerner.com/r4/<tenant>/Patient/1234`) are no
+  longer rejected by `splitReference()` and `client.resolve()` with
+  "is not a recognized FHIR reference". Reported in
+  [#229](https://github.com/Vermonster/fhir-kit-client/pull/229).
+
+**Improvements**
+
+- CommonJS consumers can now `require('fhir-kit-client')` on Node 20.19+,
+  22.12+ and 24+ through the `module-sync` export condition. Reported in
+  [#220](https://github.com/Vermonster/fhir-kit-client/issues/220).
+- The `exports` map lists the `types` condition first, and `main` points at the
+  same entry point as `exports` ([#230](https://github.com/Vermonster/fhir-kit-client/pull/230)).
+- Documentation now matches the package: Node 20+ is the minimum (not 18+),
+  the runtime dependency list is complete, links point at `main` instead of
+  the removed `master` branch, and the contributing guide uses `npm` and the
+  Vitest inspector flags.
+- Dependency refresh with no known vulnerabilities for the library or the
+  example apps (`npm audit` / `yarn audit`): dev tooling updated to the latest
+  in-range versions, `minimatch` pinned to 11.x under typedoc through an npm
+  override, and the example apps moved to Express 4.22 so their lockfiles
+  resolve patched `body-parser`, `proxy-addr`, `qs`, `jws`, `lodash`, `bn.js`
+  and `joi`. The only remaining advisory is a low-severity, unfixable report
+  against `elliptic` in the cds-hooks example.
+
 ### 2.0.3
 
 **Bug Fixes**

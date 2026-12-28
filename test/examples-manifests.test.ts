@@ -21,7 +21,7 @@ describe('example package manifests', () => {
     for (const packagePath of examplePackagePaths) {
       const packageJson = readPackageJson(packagePath);
 
-      expect(packageJson.dependencies?.express).toBe('^4.21.2');
+      expect(packageJson.dependencies?.express).toBe('^4.22.3');
       expect(packageJson.dependencies?.['body-parser']).toBeUndefined();
     }
   });
